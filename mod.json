@@ -1,0 +1,77 @@
+{
+	"geode": "6.0.0-alpha.1",
+	"gd": {
+		"android": "2.2091"
+	},
+	"id": "yourname.curved-alter-spam",
+	"name": "Curved Alter Spam",
+	"version": "v1.0.0",
+	"developer": "yourname",
+	"description": "Wave-only input assist: input buffer, rhythm-locked alter spam smoothing and curved hold/release shaping. You always do the clicking.",
+	"tags": ["gameplay", "utility"],
+	"settings": {
+		"alter-enabled": {
+			"type": "bool",
+			"name": "Alter Assist",
+			"description": "Rhythm-locked de-jitter and input buffering for alternating Wave clicks.",
+			"default": true
+		},
+		"curved-enabled": {
+			"type": "bool",
+			"name": "Curved Assist",
+			"description": "Reinforces the direction (up/down) you are already curving toward by slightly extending the matching hold or release.",
+			"default": true
+		},
+		"curve-strength": {
+			"type": "int",
+			"name": "Curve Strength",
+			"description": "How strongly Curved Assist extends holds/releases (%). Always limited by Input Buffer.",
+			"default": 40,
+			"min": 0,
+			"max": 100,
+			"control": { "slider": true, "input": true, "arrows": true, "arrow-step": 5, "big-arrows": false }
+		},
+		"curve-smoothness": {
+			"type": "int",
+			"name": "Curve Smoothness",
+			"description": "1 = reacts quickly to your pattern, 10 = very gradual, smooth transitions between up and down.",
+			"default": 5,
+			"min": 1,
+			"max": 10,
+			"control": { "slider": true, "input": true, "arrows": true, "arrow-step": 1, "big-arrows": false }
+		},
+		"input-buffer": {
+			"type": "float",
+			"name": "Input Buffer (ms)",
+			"description": "Maximum time an input may be held back to shape it. Only whole frames are possible, so it must be at least one frame long (about 17 ms at 60 FPS, 8 ms at 120 FPS) to have any effect.",
+			"default": 20.0,
+			"min": 0.0,
+			"max": 50.0,
+			"control": { "slider": true, "input": true, "arrows": true, "arrow-step": 1.0, "big-arrows": false }
+		},
+		"rhythm-detection": {
+			"type": "int",
+			"name": "Rhythm Detection",
+			"description": "How quickly and how loosely a steady click rhythm is recognised. 0 = any fast clicking counts, 10 = locks on after only 3 clicks.",
+			"default": 6,
+			"min": 0,
+			"max": 10,
+			"control": { "slider": true, "input": true, "arrows": true, "arrow-step": 1, "big-arrows": false }
+		},
+		"assist-intensity": {
+			"type": "int",
+			"name": "Assist Intensity",
+			"description": "Global scale (%) of everything the assist does. 0 = completely off (plain pass-through).",
+			"default": 50,
+			"min": 0,
+			"max": 100,
+			"control": { "slider": true, "input": true, "arrows": true, "arrow-step": 5, "big-arrows": false }
+		},
+		"reset-settings": {
+			"type": "bool",
+			"name": "Reset Settings",
+			"description": "Turn on to restore every option above to its default. It switches itself back off (reopen this menu to see the new values).",
+			"default": false
+		}
+	}
+}
